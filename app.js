@@ -15,7 +15,7 @@ const OVERSEAS_CONTACT={
  ar:['يجب على العملاء الدوليين التواصل مع Reo JAPAN عبر Telegram.','يمكن للمستخدمين في تايلاند أو الناطقين بالصينية ممن يستطيعون استخدام LINE التواصل معنا عبر LINE بدلاً من ذلك.','التواصل عبر Telegram','LINE (إن كان متاحاً)']
 };
 const tc=i=>OVERSEAS_CONTACT[lang]?.[i]||'';
-const BROKERS=['XM','HFM','XS','Titan FX'];
+const BROKERS=['HFM','XS','Titan FX'];
 let lang='ja',channel='すべて',limit=9,localeProducts=[],detailId=null;
 const abroad=()=>lang!=='ja';
 const t=k=>UI[lang][k]||UI.ja[k]||k;
