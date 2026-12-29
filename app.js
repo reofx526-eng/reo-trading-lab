@@ -7,6 +7,7 @@ const TELEGRAM='https://t.me/reo_fxea';
 const TELEGRAM_NAME='Reo JAPAN';
 const TELEGRAM_HANDLE='@reo_fxea';
 const OVERSEAS_CONTACT={
+ ...MORE_CONTACT,
  en:['International customers must contact Reo JAPAN via Telegram.','If you are in Thailand or a Chinese-speaking user and can use LINE, you may contact us via LINE instead.','Contact via Telegram','LINE (if available)'],
  zh:['海外用户请务必通过 Telegram 联系 Reo JAPAN。','泰国用户或会使用 LINE 的中文用户也可以通过 LINE 联系我们。','通过 Telegram 联系','LINE（可使用者）'],
  th:['ลูกค้าต่างประเทศต้องติดต่อ Reo JAPAN ผ่าน Telegram','ผู้ใช้ในประเทศไทยหรือผู้ใช้ภาษาจีนที่สามารถใช้ LINE ได้ สามารถติดต่อผ่าน LINE แทนได้','ติดต่อผ่าน Telegram','LINE (หากใช้งานได้)'],
