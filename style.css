@@ -111,3 +111,53 @@ html[dir="rtl"] select{padding:10px 12px 10px 32px;background-position:15px 50%,
 .contact-inner>div{min-width:0}
 .contact-inner .inline-actions{flex-shrink:0;max-width:100%}
 @media(max-width:760px){.contact-inner .inline-actions{flex-shrink:1}}
+
+/* Three recommended international products and full product guides */
+.recommendation-section{padding-top:48px;padding-bottom:44px}
+.recommend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.recommend-card .cover{height:185px}
+.recommend-card .card-content{display:flex;flex-direction:column;height:100%}
+.recommend-card .guide-link{margin-top:auto;width:100%;text-align:center;white-space:normal}
+.recommend-style{font-weight:700;color:var(--gold2);margin:4px 0 10px}
+.trial-callout{border:1px solid #8e7546;border-radius:12px;background:linear-gradient(120deg,#30271b,#151e2c 80%);padding:18px 21px;margin-block:20px}
+.trial-callout strong{color:var(--gold2);font-size:1.13rem}
+.trial-callout p{margin:8px 0 0;color:#d4dfed;line-height:1.65}
+dialog.expanded-guide{width:min(960px,calc(100% - 24px))}
+dialog.expanded-guide>.close{position:sticky;top:10px;inset-inline-start:calc(100% - 48px);margin-bottom:-36px;margin-inline-end:12px}
+.expanded-guide .detail-cover{min-height:220px}
+.expanded-guide .detail-body{padding:28px clamp(20px,5vw,52px)}
+.long-guide{margin:12px 0 34px}
+.guide-section{border-top:1px solid #364459;padding-block:16px 20px;margin-top:16px}
+.guide-section h3{color:var(--gold2);font-size:1.32rem;margin:0 0 12px}
+.guide-section p{font-size:1.01rem;line-height:1.85}
+.guide-records table{min-width:650px;width:100%;border-collapse:collapse}
+.guide-records td,.guide-records th{padding:13px 12px;vertical-align:top;text-align:start;font-size:.91rem;line-height:1.45}
+.guide-records th{min-width:130px}
+.guide-records th span{display:block}
+.guide-record-type{font-weight:800;margin-bottom:6px;color:var(--gold2)}
+.guide-result{font-weight:800;color:var(--gold2)}
+.guide-qualification,.guide-sources{color:#aab7c7;font-size:.92rem!important;line-height:1.65}
+.guide-qualification{margin-top:12px}
+.guide-actions{margin:16px 0}
+@media(max-width:780px){.recommend-grid{grid-template-columns:1fr}.recommend-card .cover{height:154px}.expanded-guide .detail-cover{min-height:160px}.expanded-guide .detail-body{padding:20px}.trial-callout{padding:15px}.recommendation-section{padding-block:30px}.guide-section p{font-size:1rem}}
+/* Match full-width hero artwork to the expanded guide. */
+dialog.expanded-guide .detail-cover.product-banner{width:100%;height:auto;max-height:none;aspect-ratio:16/9;min-height:0}
+dialog.expanded-guide>.close{float:inline-end;position:sticky;top:10px;inset-inline-start:auto;margin:10px 12px -46px;z-index:8}
+
+/* International sub-IB recruitment banner and landing page. */
+.partner-banner{margin-block:8px 42px}
+.partner-banner-inner,.partner-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 20%,#3c3325 0%,#1d2a40 41%,#111c2e 77%);border:1px solid #7f6844;border-radius:14px;padding:clamp(24px,4vw,42px);color:#e5edf6}
+.partner-banner-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,auto);align-items:center;gap:28px}
+.partner-banner h2,.partner-hero h2{font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.22;margin:12px 0;max-width:800px;overflow-wrap:anywhere}
+.partner-banner p,.partner-hero p{max-width:800px;line-height:1.7}
+.partner-cta{text-align:center;max-width:280px}
+.partner-cta p{font-size:.9rem;color:var(--gold2);margin-bottom:12px}
+.partner-cta .button{white-space:normal}
+.partner-hero{border:none;border-radius:0;padding:45px clamp(24px,5vw,52px)}
+.partner-hero .button{margin-top:20px}
+.partner-body .guide-section:first-child{border-top:0;margin-top:0;padding-top:0}
+.partner-products{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px 24px}
+.partner-products .record{padding:12px 16px;font-weight:700;color:var(--gold2)}
+.partner-steps{padding-inline-start:24px;line-height:1.7}
+.partner-steps li{margin-block:12px}
+@media(max-width:760px){.partner-banner-inner{grid-template-columns:1fr}.partner-cta{text-align:start;max-width:none}.partner-hero{padding:45px 24px 30px}}

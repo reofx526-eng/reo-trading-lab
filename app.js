@@ -52,10 +52,39 @@ function transform(p){
  links.push([tc(3),LINE]);
  return {...p,name:INTL_NAMES[p.id]||p.name,kana:'',kind:meta(p.kind),kindId:p.kind,market:meta(p.market),platform:meta(p.platform),channels,style:d.style,short:d.short,detail:d.detail,conditions,risk:RISKS[lang][RISK_TYPE[p.id]||'general'],links};
 }
+const recText=i=>RECOMMEND_I18N[lang]?.[i]||'';
+function trialMessage(){return '<div class="trial-callout"><strong>'+esc(recText(2))+'</strong><p>'+esc(recText(3))+'</p></div>'}
+function recommendations(){
+ return '<section class="section container recommendation-section" id="recommended"><div class="section-heading"><div><h2>'+esc(recText(0))+'</h2><p>'+esc(recText(1))+'</p></div></div>'+trialMessage()+'<div class="recommend-grid">'+RECOMMENDED_IDS.map((id,i)=>{
+ const p=localeProducts.find(p=>p.id===id);
+ return '<article class="product-card recommend-card">'+cover(p)+'<div class="card-content"><div class="tags">'+tags(p)+'</div><h3 dir="auto">'+esc(p.name)+'</h3><p class="recommend-style">'+esc(recText(i+4))+'</p><p class="desc">'+esc(p.short)+'</p><div class="meta"><span>MT5</span><span>XAUUSD</span></div><a class="button primary guide-link" data-detail="'+id+'" href="?lang='+lang+'&amp;product='+id+'">'+esc(recText(7))+'</a></div></article>';
+ }).join('')+'</div></section>'
+}
+function guideMetric(value){return Object.entries(GUIDE_METRIC_TERMS[lang]||{}).reduce((str,[from,to])=>str.replaceAll(from,to),value)}
+function longGuide(p){
+ const l=GUIDE_LABELS[lang],sections=GUIDE_COPY[lang]?.[p.id];
+ if(!abroad()||!RECOMMENDED_IDS.includes(p.id)||!l||!sections)return '';
+ const rows=GUIDE_RECORDS[p.id]||[];
+ const note=GUIDE_FOOTER[lang]?.[p.id==='tickscalper'?0:p.id==='bulletgold'?1:2]||'';
+ const table='<div class="guide-records table-wrap"><table><thead><tr><th>'+esc(l[5])+'</th><th>'+esc(l[6])+'</th><th>'+esc(l[7])+'</th><th>'+esc(l[8])+'</th></tr></thead><tbody>'+rows.map(([type,period,setup,value,metrics])=>'<tr><th><span class="guide-record-type">'+esc(type===14||type===15?l[17]+' · '+l[type]:l[type])+'</span><span>'+esc(guideMetric(period))+'</span></th><td>'+esc(guideMetric(setup))+'</td><td class="guide-result">'+esc(guideMetric(value))+'</td><td>'+esc(guideMetric(metrics))+'</td></tr>').join('')+'</tbody></table></div>';
+ const evidence=p.id==='tickscalper'?link('https://www.myfxbook.com/members/reofx529/tickscalper/12142667',l[12],'button secondary')+link('https://www.youtube.com/watch?v=WlEW1jNvNIs',l[13],'button secondary'):p.id==='ash'?link('https://real-trade.tech/accounts/84968?via=users_realtrade',l[12],'button secondary')+link('https://youtu.be/2Vyj46voX3M',l[13],'button secondary'):'';
+ return '<article class="long-guide">'+trialMessage()+'<div class="guide-actions"><a class="button primary" href="'+TELEGRAM+'" target="_blank" rel="noopener noreferrer">'+esc(telegramApply())+'</a></div><section class="guide-section"><h3>'+esc(l[1])+'</h3><p>'+esc(sections[0])+'</p></section><section class="guide-section"><h3>'+esc(l[2])+'</h3><p>'+esc(sections[1])+'</p></section><section class="guide-section"><h3>'+esc(l[4])+'</h3>'+table+'<p class="guide-qualification">'+esc(note)+'</p><p class="guide-qualification">'+esc(l[9])+'</p>'+(evidence?'<div class="inline-actions guide-actions">'+evidence+'</div>':'')+'</section><section class="guide-section"><h3>'+esc(l[3])+'</h3><p>'+esc(sections[2])+'</p></section><p class="guide-sources">'+esc(l[10])+': '+esc(GUIDE_SOURCES[p.id])+'</p></article>'
+}
+function partnerBanner(){
+ const a=PARTNER_COPY[lang];if(!abroad()||!a)return '';
+ return '<section class="container partner-banner" id="partners"><div class="partner-banner-inner"><div><p class="eyebrow">REO JAPAN · SUB-IB PARTNER</p><h2>'+esc(a.hero)+'</h2><p>'+esc(a.intro)+'</p></div><div class="partner-cta"><p>'+esc(a.lang)+'</p><a class="button primary" id="openPartner" href="?lang='+lang+'&amp;partner=1">'+esc(a.cta)+'</a></div></div></section>'
+}
+function openPartnerPage(){
+ if(!abroad())return;
+ const a=PARTNER_COPY[lang],dlg=$('details');detailId=null;
+ const url=new URL(location.href);url.searchParams.delete('product');url.searchParams.set('lang',lang);url.searchParams.set('partner','1');history.replaceState(null,'',url);dlg.classList.add('expanded-guide');
+ $('detailContent').innerHTML='<div class="partner-hero"><p class="eyebrow">REO JAPAN · SUB-IB PARTNER</p><h2>'+esc(a.title)+'</h2><p>'+esc(a.lead)+'</p>'+link(TELEGRAM,a.button,'button primary')+'</div><div class="detail-body partner-body"><section class="guide-section"><h3>'+esc(a.offer)+'</h3><p>'+esc(a.offerBody)+'</p><div class="partner-products">'+RECOMMENDED_IDS.map(id=>'<button type="button" class="record record-button" data-detail="'+id+'">'+esc(localeProducts.find(p=>p.id===id).name)+'</button>').join('')+'</div><h3>'+esc(a.brokers)+'</h3><div class="broker-list" dir="ltr">'+BROKERS.map(x=>'<span>'+x+'</span>').join('')+'</div></section><section class="guide-section"><h3>'+esc(a.role)+'</h3><p>'+esc(a.roleBody)+'</p></section><section class="guide-section"><h3>'+esc(a.stepsTitle)+'</h3><ol class="partner-steps">'+a.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p class="guide-qualification">'+esc(a.rules)+'</p></section>'+contactPolicy(true)+'<div class="inline-actions">'+link(TELEGRAM,a.button,'button primary')+link(LINE,tc(3),'button ghost')+'</div></div>';
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.body.classList.add('modal-open');
+}
 function internationalShell(){
- const nav='<nav aria-label="'+esc(t('menu'))+'" id="nav"><a href="#products">'+esc(t('navProducts'))+'</a><a href="#membership">'+esc(t('navOffer'))+'</a><a href="#compare">'+esc(t('navCompare'))+'</a><a href="#records">'+esc(t('navRecords'))+'</a></nav>';
+ const nav='<nav aria-label="'+esc(t('menu'))+'" id="nav"><a href="#products">'+esc(t('navProducts'))+'</a><a href="#membership">'+esc(t('navOffer'))+'</a><a href="#compare">'+esc(t('navCompare'))+'</a><a href="#records">'+esc(t('navRecords'))+'</a><a href="#partners">'+esc(PARTNER_COPY[lang].nav)+'</a></nav>';
  const header='<header class="header"><div class="container header-inner">'+logo()+nav+link(TELEGRAM,'Telegram','header-cta')+'<button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="'+esc(t('menu'))+'"><i></i><i></i></button></div></header>';
- const hero='<section class="hero"><div class="hero-image"></div><div class="container hero-inner"><div class="hero-content"><p class="eyebrow"><span class="gold-dot"></span> REO TRADING LAB</p><h1>'+esc(t('hero1'))+'<br><span>'+esc(t('hero2'))+'</span></h1><p class="hero-desc">'+esc(t('heroDesc'))+'</p><div class="hero-actions"><a class="button primary" href="#products">'+esc(t('browse'))+'</a><a class="button ghost" href="#membership">'+esc(t('offerCta'))+'</a></div></div></div></section>';
+ const hero='<section class="hero"><div class="hero-image"></div><div class="container hero-inner"><div class="hero-content"><p class="eyebrow"><span class="gold-dot"></span> REO TRADING LAB</p><h1>'+esc(t('hero1'))+'<br><span>'+esc(t('hero2'))+'</span></h1><p class="hero-desc">'+esc(t('heroDesc'))+'</p><div class="hero-actions"><a class="button primary" href="#recommended">'+esc(recText(0))+'</a><a class="button ghost" href="#membership">'+esc(t('offerCta'))+'</a></div></div></div></section>';
  const entry=(c,icon,title,desc)=>'<button type="button" class="entry" data-filter="'+c+'"><span class="entry-icon">'+icon+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>';
  const entryBand='<section class="entry-band"><div class="container entry-grid">'+entry('IB','IB',t('ibTitle'),t('ibDesc'))+entry('海外IB','IB',t('globalTitle'),t('globalDesc'))+entry('ゴゴジャン','G',t('gogoTitle'),t('gogoDesc'))+'</div></section>';
  const h=(title,desc='')=>'<div class="section-heading"><div><h2>'+esc(title)+'</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div></div>';
@@ -63,14 +92,14 @@ function internationalShell(){
  const kinds=['すべて','EA','インジケーター','分析ツール','コピーツール','開発教材'];
  const products='<section class="section container" id="products">'+h(t('productsTitle'),t('productsDesc'))+'<div class="filter-area"><div class="tabs" id="channelTabs" aria-label="'+esc(t('channel'))+'">'+cats.map(c=>'<button class="tab" data-channel="'+c+'">'+esc(chLabel(c))+'</button>').join('')+'</div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="'+esc(t('search'))+'" aria-label="'+esc(t('search'))+'"></label><label class="select-wrapper"><span>'+esc(t('kind'))+'</span><select id="kind" aria-label="'+esc(t('kind'))+'">'+kinds.map(k=>'<option value="'+k+'">'+esc(k==='すべて'?t('all'):meta(k))+'</option>').join('')+'</select></label><div id="resultCount" aria-live="polite"></div></div></div><div class="product-grid" id="productGrid"></div><div class="load-more-wrap" id="loadMoreWrap" hidden><button type="button" class="button secondary" id="loadMore">'+esc(t('more'))+'</button></div><div id="empty" hidden>'+esc(t('empty'))+' <button class="button secondary" id="reset">'+esc(t('reset'))+'</button></div><p class="footnote">'+esc(t('productNote'))+'</p></section>';
  const steps=[1,2,3].map(i=>'<div><span class="step-num">'+i+'</span><h3>'+esc(t('step'+i))+'</h3><p>'+esc(t('step'+i+'Desc')+(i===1?' '+tc(0):''))+'</p></div>').join('');
- const offer='<section class="member-section" id="membership"><div class="container member-grid"><div class="member-main"><p class="eyebrow">'+esc(e('noMember'))+'</p><h2>'+esc(t('offerTitle'))+'</h2><p>'+esc(t('offerDesc'))+'</p><div class="broker-panel"><h3>'+esc(e('brokers'))+'</h3><div class="broker-list" dir="ltr">'+BROKERS.map(x=>'<span>'+x+'</span>').join('')+'</div><p>'+esc(e('brokerNote'))+'</p></div><p class="eligibility">'+esc(t('eligible'))+'</p>'+contactPolicy(true)+'<div class="inline-actions">'+call(telegramApply())+link(LINE,tc(3),'button ghost')+'<button class="button ghost" data-filter="海外IB">'+esc(e('intlEA'))+'</button></div></div><div class="member-benefits steps">'+steps+'</div></div></section>';
+ const offer='<section class="member-section" id="membership"><div class="container member-grid"><div class="member-main"><p class="eyebrow">'+esc(e('noMember'))+'</p><h2>'+esc(t('offerTitle'))+'</h2><p>'+esc(t('offerDesc'))+'</p><div class="broker-panel"><h3>'+esc(e('brokers'))+'</h3><div class="broker-list" dir="ltr">'+BROKERS.map(x=>'<span>'+x+'</span>').join('')+'</div><p>'+esc(e('brokerNote'))+'</p></div><p class="eligibility">'+esc(t('eligible'))+'</p>'+trialMessage()+contactPolicy(true)+'<div class="inline-actions">'+call(telegramApply())+link(LINE,tc(3),'button ghost')+'<button class="button ghost" data-filter="海外IB">'+esc(e('intlEA'))+'</button></div></div><div class="member-benefits steps">'+steps+'</div></div></section>';
  const compare='<section class="section container" id="compare">'+h(t('compareTitle'),t('compareDesc'))+'<div class="compare-controls">'+[1,2,3].map(i=>'<label>'+esc(t('item'+i))+'<select id="c'+i+'"></select></label>').join('')+'</div><div class="table-wrap"><table id="compareTable"></table></div><p class="footnote">'+esc(t('compareNote'))+'</p></section>';
  const records='<section class="section records-section" id="records"><div class="container">'+h(t('recordsTitle'),t('recordsDesc'))+'<div class="record-grid">'+['bulletgold','reotra','tickscalper'].map(id=>{const p=localeProducts.find(x=>x.id===id);return '<button type="button" class="record record-button" data-detail="'+id+'"><span class="small-label">'+esc(id==='tickscalper'?t('live'):t('backtest'))+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.short)+'</p><span class="text-link">'+esc(t('recordsBtn'))+'</span></button>'}).join('')+'</div><p class="footnote">'+esc(e('recordsSummary'))+'</p></div></section>';
  const faq='<section class="section container" id="guide">'+h(t('guideTitle'))+'<div class="faq">'+[1,2,3,4,5].map(i=>'<details><summary>'+esc(t('faq'+i))+'</summary><p>'+esc(t('ans'+i)+(i===3?' '+e('brokerNote'):''))+'</p></details>').join('')+'</div></section>';
  const manuals='<section class="manual-section"><div class="container manual-inner"><h2>'+esc(e('manualTitle'))+'</h2><p>'+esc(e('manualIntro'))+'</p><div class="manual-grid"><div><span class="manual-icon" aria-hidden="true">PDF</span><p>'+esc(e('manualPdf'))+'</p></div><div><span class="manual-icon" aria-hidden="true">AI</span><p>'+esc(e('manualParams'))+'</p></div></div><p class="footnote">'+esc(e('manualCheck'))+'</p></div></section>';
  const contact='<section class="contact"><div class="container contact-inner"><div><h2>'+esc(t('contactTitle'))+'</h2><p>'+esc(t('contactDesc'))+'</p>'+contactPolicy(true)+'</div><div class="inline-actions">'+call(tc(2))+link(LINE,tc(3),'button ghost')+'</div></div></section>';
  const footer='<footer><div class="container"><div class="footer-main"><div>'+logo()+'<p>EA · Indicators · Trading tools</p></div><div class="footer-links">'+link(TELEGRAM,'Telegram · '+TELEGRAM_HANDLE,'')+link('https://www.gogojungle.co.jp/users/677082','GogoJungle','')+link(LINE,tc(3),'')+'</div></div><div class="risk"><strong>'+esc(t('riskTitle'))+'</strong><p>'+esc(t('riskBody'))+'</p><p>'+esc(t('updated'))+'</p></div><div class="copyright">© REO Trading Lab</div></div></footer>';
- return header+'<main id="top">'+languageBand()+hero+spotlight()+entryBand+products+offer+compare+records+faq+manuals+contact+'</main>'+footer+'<dialog id="details" aria-label="'+esc(t('details'))+'"><button class="close" id="close" aria-label="'+esc(t('close'))+'">×</button><div id="detailContent"></div></dialog>';
+ return header+'<main id="top">'+languageBand()+hero+recommendations()+partnerBanner()+entryBand+products+offer+compare+records+faq+manuals+contact+'</main>'+footer+'<dialog id="details" aria-label="'+esc(t('details'))+'"><button class="close" id="close" aria-label="'+esc(t('close'))+'">×</button><div id="detailContent"></div></dialog>';
 }
 const BANNERS = {
   tickscalper: [1,0,'TickScalper','ゴールド専用 スキャルピングEA'],
@@ -121,11 +150,14 @@ function filter(c,scroll=false){channel=c;limit=9;$('query').value='';$('kind').
 function details(id){
  const p=localeProducts.find(p=>p.id===id);if(!p)return;
  detailId=id;
+ const dlg=$('details');dlg.classList.toggle('expanded-guide',abroad()&&RECOMMENDED_IDS.includes(id));
+ if(abroad()){const url=new URL(location.href);url.searchParams.set('lang',lang);url.searchParams.delete('partner');url.searchParams.set('product',id);history.replaceState(null,'',url)}
  const info=((abroad()&&(p.channels.includes('IB')||p.channels.includes('海外IB')))?'<div class="detail-brokers"><strong>'+esc(e('brokers'))+'</strong><div class="broker-list" dir="ltr">'+BROKERS.map(x=>'<span>'+x+'</span>').join('')+'</div><p>'+esc(e('brokerNote'))+'</p></div>':'');
- $('detailContent').innerHTML=cover(p,true)+'<div class="detail-body"><div class="tags">'+tags(p)+'</div><h2 dir="auto">'+esc(p.name)+'</h2>'+(p.kana?'<p class="product-kana">'+esc(p.kana)+'</p>':'')+'<p class="lead">'+esc(p.short)+'</p><div class="detail-spec">'+[['type','kind'],['market','market'],['platform','platform']].map(([k,field])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(p[field])+'</b></div>').join('')+'</div><h3>'+esc(t('features'))+'</h3><p>'+esc(p.detail)+'</p><h3>'+esc(t('conditions'))+'</h3><p>'+esc(p.conditions)+'</p>'+info+'<h3>'+esc(t('risk'))+'</h3><p class="detail-risk">'+esc(p.risk)+'</p>'+(abroad()?contactPolicy(false):'')+'<div class="detail-links">'+p.links.map((l,i)=>link(l[1],l[0],'button '+(i===0?'primary':'secondary'))).join('')+'</div>'+(!isArchive(p)?'<button class="text-link compare-add" data-compare="'+p.id+'">'+esc(t('addCompare'))+'</button>':'')+'</div>';
- if(!$('details').open)$('details').showModal();document.body.classList.add('modal-open');
+ $('detailContent').innerHTML=cover(p,true)+'<div class="detail-body"><div class="tags">'+tags(p)+'</div><h2 dir="auto">'+esc(p.name)+'</h2>'+(p.kana?'<p class="product-kana">'+esc(p.kana)+'</p>':'')+'<p class="lead">'+esc(p.short)+'</p><div class="detail-spec">'+[['type','kind'],['market','market'],['platform','platform']].map(([k,field])=>'<div><small>'+esc(t(k))+'</small><b>'+esc(p[field])+'</b></div>').join('')+'</div><h3>'+esc(t('features'))+'</h3>'+((abroad()&&RECOMMENDED_IDS.includes(p.id))?longGuide(p):'<p>'+esc(p.detail)+'</p>'+(abroad()&&p.kindId==='EA'&&!isArchive(p)?trialMessage():''))+'<h3>'+esc(t('conditions'))+'</h3><p>'+esc(p.conditions)+'</p>'+info+'<h3>'+esc(t('risk'))+'</h3><p class="detail-risk">'+esc(p.risk)+'</p>'+(abroad()?contactPolicy(false):'')+'<div class="detail-links">'+p.links.map((l,i)=>link(l[1],l[0],'button '+(i===0?'primary':'secondary'))).join('')+'</div>'+(!isArchive(p)?'<button class="text-link compare-add" data-compare="'+p.id+'">'+esc(t('addCompare'))+'</button>':'')+'</div>';
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.body.classList.add('modal-open');
 }
-function closeDetails(){if($('details')?.open)$('details').close();detailId=null;document.body.classList.remove('modal-open')}
+function clearProductURL(){const url=new URL(location.href);if(url.searchParams.has('product')||url.searchParams.has('partner')){url.searchParams.delete('product');url.searchParams.delete('partner');history.replaceState(null,'',url)}}
+function closeDetails(){if($('details')?.open)$('details').close();detailId=null;clearProductURL();document.body.classList.remove('modal-open')}
 function compare(){
  const ids=['c1','c2','c3'].map(id=>$(id).value).filter(Boolean),p=[...new Set(ids)].map(id=>localeProducts.find(v=>v.id===id)).filter(Boolean);
  const rows=[['type','kind'],['market','market'],['platform','platform'],['style','style'],['channel','channels'],['risk','risk']];
@@ -141,21 +173,22 @@ function setLanguage(code,{persist=true}={}){
  $('site').innerHTML=abroad()?internationalShell():jaMarkup;
  if(!abroad()){const hero=document.querySelector('.hero');hero.insertAdjacentHTML('beforebegin',languageBand());hero.insertAdjacentHTML('afterend',spotlight())}
  const opts=localeProducts.filter(p=>!isArchive(p)).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
- ['c1','c2','c3'].forEach((id,i)=>{$(id).innerHTML=(i===2?'<option value="">'+esc(t('none'))+'</option>':'')+opts;$(id).value=['tickscalper','bulletgold','ash'][i]});
- $('details').addEventListener('close',()=>{document.body.classList.remove('modal-open');detailId=null});
+ ['c1','c2','c3'].forEach((id,i)=>{$(id).innerHTML=(i===2?'<option value="">'+esc(t('none'))+'</option>':'')+opts;$(id).value=(abroad()?RECOMMENDED_IDS:['tickscalper','bulletgold','ash'])[i]});
+ $('details').addEventListener('close',()=>{document.body.classList.remove('modal-open');detailId=null;clearProductURL()});
  render();compare();
  if(oldDetail)details(oldDetail);
 }
 document.addEventListener('click',ev=>{
- const target=ev.target.closest('[data-lang],[data-channel],[data-filter],[data-detail],[data-compare],#loadMore,#reset,#close,.menu,#nav a');
+ const target=ev.target.closest('[data-lang],[data-channel],[data-filter],[data-detail],[data-compare],#loadMore,#reset,#close,#openPartner,.menu,#nav a');
  if(!target){if(ev.target===$('details'))closeDetails();return}
  if(target.dataset.lang){setLanguage(target.dataset.lang);document.querySelector('.language-band').scrollIntoView({block:'start'});return}
  if(target.dataset.channel)filter(target.dataset.channel);
  if(target.dataset.filter)filter(target.dataset.filter,true);
- if(target.dataset.detail)details(target.dataset.detail);
+ if(target.dataset.detail){ev.preventDefault();details(target.dataset.detail)}
  if(target.dataset.compare){$('c1').value=target.dataset.compare;compare();closeDetails();document.querySelector('#compare').scrollIntoView({behavior:'smooth'})}
  if(target.id==='loadMore'){limit+=9;render()}
  if(target.id==='reset')filter('すべて');
+ if(target.id==='openPartner'){ev.preventDefault();openPartnerPage()}
  if(target.id==='close')closeDetails();
  if(target.classList.contains('menu')){const expanded=target.getAttribute('aria-expanded')==='true';target.setAttribute('aria-expanded',String(!expanded));$('nav').classList.toggle('open',!expanded)}
  if(target.matches('#nav a')){document.querySelector('.menu').setAttribute('aria-expanded','false');$('nav').classList.remove('open')}
@@ -163,4 +196,6 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{if(ev.target.id==='query'){limit=9;render()}});
 document.addEventListener('change',ev=>{if(ev.target.id==='kind'){limit=9;render()}if(['c1','c2','c3'].includes(ev.target.id))compare()});
 let initial='ja';try{initial=new URLSearchParams(location.search).get('lang')||localStorage.getItem(STORE)||'ja'}catch{}
+const initialParams=new URLSearchParams(location.search),initialProduct=initialParams.get('product'),initialPartner=initialParams.get('partner');
 setLanguage(initial,{persist:false});
+if(initialProduct&&abroad())details(initialProduct);else if(initialPartner==='1'&&abroad())openPartnerPage();
