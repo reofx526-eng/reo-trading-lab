@@ -6,6 +6,20 @@ const X='https://x.com/reo_fxEA';
 const TELEGRAM='https://t.me/reo_fxea';
 const TELEGRAM_NAME='Reo JAPAN';
 const TELEGRAM_HANDLE='@reo_fxea';
+const TELEGRAM_GROUP='https://t.me/+O5_02ikZERI5Njc1';
+const TELEGRAM_GROUP_LABEL={
+ "en": "Join the international Telegram group",
+ "zh": "加入海外用户 Telegram 群组",
+ "th": "เข้าร่วมกลุ่ม Telegram สำหรับผู้ใช้ต่างประเทศ",
+ "es": "Únete al grupo internacional de Telegram",
+ "pt": "Entre no grupo internacional do Telegram",
+ "ar": "انضم إلى مجموعة Telegram الدولية",
+ "id": "Bergabung dengan grup Telegram internasional",
+ "vi": "Tham gia nhóm Telegram quốc tế",
+ "tr": "Uluslararası Telegram grubuna katıl",
+ "ru": "Присоединиться к международной группе Telegram",
+ "fr": "Rejoindre le groupe Telegram international"
+};
 const ASH_LIVE_URL='https://real-trade.tech/accounts/84968';
 const ASH_LIVE_LABEL={
  ja:'リアル口座の運用実績を見る',
@@ -286,7 +300,7 @@ function openPartnerPage(){
 function internationalShell(){
  const nav='<nav aria-label="'+esc(t('menu'))+'" id="nav"><a href="#products">'+esc(t('navProducts'))+'</a><a href="#membership">'+esc(t('navOffer'))+'</a><a href="#compare">'+esc(t('navCompare'))+'</a><a href="#records">'+esc(t('navRecords'))+'</a><a href="#partners">'+esc(PARTNER_COPY[lang].nav)+'</a></nav>';
  const header='<header class="header"><div class="container header-inner">'+logo()+nav+link(TELEGRAM,'Telegram','header-cta')+'<button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="'+esc(t('menu'))+'"><i></i><i></i></button></div></header>';
- const hero='<section class="hero"><div class="hero-image"></div><div class="container hero-inner"><div class="hero-content"><p class="eyebrow"><span class="gold-dot"></span> REO TRADING LAB</p><h1>'+esc(t('hero1'))+'<br><span>'+esc(t('hero2'))+'</span></h1><p class="hero-desc">'+esc(t('heroDesc'))+'</p><div class="hero-actions"><a class="button primary" href="#recommended">'+esc(recText(0))+'</a><a class="button ghost" href="#membership">'+esc(t('offerCta'))+'</a></div></div></div></section>';
+ const hero='<section class="hero"><div class="hero-image"></div><div class="container hero-inner"><div class="hero-content"><p class="eyebrow"><span class="gold-dot"></span> REO TRADING LAB</p><h1>'+esc(t('hero1'))+'<br><span>'+esc(t('hero2'))+'</span></h1><p class="hero-desc">'+esc(t('heroDesc'))+'</p><div class="hero-actions"><a class="button primary" href="#recommended">'+esc(recText(0))+'</a><a class="button ghost" href="#membership">'+esc(t('offerCta'))+'</a>'+link(TELEGRAM_GROUP,TELEGRAM_GROUP_LABEL[lang],'button ghost')+'</div></div></div></section>';
  const entry=(c,icon,title,desc)=>'<button type="button" class="entry" data-filter="'+c+'"><span class="entry-icon">'+icon+'</span><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span></button>';
  const entryBand='<section class="entry-band"><div class="container entry-grid">'+entry('IB','IB',t('ibTitle'),t('ibDesc'))+entry('海外IB','IB',t('globalTitle'),t('globalDesc'))+entry('ゴゴジャン','G',t('gogoTitle'),t('gogoDesc'))+'</div></section>';
  const h=(title,desc='')=>'<div class="section-heading"><div><h2>'+esc(title)+'</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div></div>';
@@ -299,7 +313,7 @@ function internationalShell(){
  const records='<section class="section records-section" id="records"><div class="container">'+h(t('recordsTitle'),t('recordsDesc'))+'<div class="record-grid">'+['bulletgold','ash','tickscalper','reotra'].map(id=>{const p=localeProducts.find(x=>x.id===id);if(id==='ash')return '<article class="record"><span class="small-label">'+esc(t('backtest'))+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.short)+'</p>'+detailButton(id,t('recordsBtn'),'button secondary')+link(ASH_LIVE_URL,ASH_LIVE_LABEL[lang],'button secondary')+'</article>';return '<button type="button" class="record record-button" data-detail="'+id+'"><span class="small-label">'+esc(t('backtest'))+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.short)+'</p><span class="text-link">'+esc(t('recordsBtn'))+'</span></button>'}).join('')+'</div><p class="footnote">'+esc(e('recordsSummary'))+'</p></div></section>';
  const faq='<section class="section container" id="guide">'+h(t('guideTitle'))+'<div class="faq">'+[1,2,3,4,5].map(i=>'<details><summary>'+esc(t('faq'+i))+'</summary><p>'+esc(i===4?EA_REQUIREMENTS[lang][5]+' '+EA_REQUIREMENTS[lang][7]+' '+EA_REQUIREMENTS[lang][9]+' '+EA_REQUIREMENTS[lang][10]:t('ans'+i)+(i===3?' '+e('brokerNote'):''))+'</p></details>').join('')+'<details><summary>'+esc(LIVE_POLICY[lang][2])+'</summary><p>'+esc(LIVE_POLICY[lang][1])+'</p></details></div></section>';
  const manuals='<section class="manual-section"><div class="container manual-inner"><h2>'+esc(e('manualTitle'))+'</h2><p>'+esc(e('manualIntro'))+'</p><div class="manual-grid"><div><span class="manual-icon" aria-hidden="true">PDF</span><p>'+esc(e('manualPdf'))+'</p></div><div><span class="manual-icon" aria-hidden="true">AI</span><p>'+esc(e('manualParams'))+'</p></div></div><p class="footnote">'+esc(e('manualCheck'))+'</p></div></section>';
- const contact='<section class="contact"><div class="container contact-inner"><div><h2>'+esc(t('contactTitle'))+'</h2><p>'+esc(t('contactDesc'))+'</p>'+contactPolicy(true)+'</div><div class="inline-actions">'+call(tc(2))+link(LINE,tc(3),'button ghost')+'</div></div></section>';
+ const contact='<section class="contact"><div class="container contact-inner"><div><h2>'+esc(t('contactTitle'))+'</h2><p>'+esc(t('contactDesc'))+'</p>'+contactPolicy(true)+'</div><div class="inline-actions">'+call(tc(2))+link(LINE,tc(3),'button ghost')+link(TELEGRAM_GROUP,TELEGRAM_GROUP_LABEL[lang],'button ghost')+'</div></div></section>';
  const footer='<footer><div class="container"><div class="footer-main"><div>'+logo()+'<p>EA · Indicators · Trading tools</p></div><div class="footer-links">'+link(TELEGRAM,'Telegram · '+TELEGRAM_HANDLE,'')+link('https://www.gogojungle.co.jp/users/677082','GogoJungle','')+link(LINE,tc(3),'')+'</div></div><div class="risk"><strong>'+esc(t('riskTitle'))+'</strong><p>'+esc(t('riskBody'))+'</p><p>'+esc(t('updated'))+'</p></div><div class="copyright">© REO Trading Lab</div></div></footer>';
  return header+'<main id="top">'+languageBand()+hero+eaRequirements()+recommendations()+partnerBanner()+entryBand+products+offer+compare+records+faq+manuals+contact+'</main>'+footer+'<dialog id="details" aria-label="'+esc(t('details'))+'"><button class="close" id="close" aria-label="'+esc(t('close'))+'">×</button><div id="detailContent"></div></dialog>';
 }
